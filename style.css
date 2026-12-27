@@ -22,11 +22,17 @@ header{display:flex;justify-content:space-between;align-items:center;padding-top
 header button{font-size:19px;font-weight:800}
 nav{display:flex;gap:18px}nav button{font-weight:500}
 h1{font-size:clamp(34px,7vw,60px);line-height:1;font-weight:800;margin:14px 0 22px;letter-spacing:-.01em;text-wrap:balance}
+/* two riddles a day: the object, and the people in the queue */
+#modes{display:flex;gap:22px;margin:10px 0 0}
+#modes button{font-size:17px;border-bottom:4px solid transparent;opacity:.72;padding:0}
+#modes button[aria-pressed=true]{opacity:1;font-weight:800;border-color:currentColor}
 #counter{padding-bottom:max(48px,env(safe-area-inset-bottom))}
 #pieces>*,#tools>*{margin:0 0 26px}
 .picture{display:block;width:100%;padding:0;border-radius:6px;cursor:zoom-in}
 .picture img{display:block;width:100%;max-height:72vh;object-fit:contain}
 .verse{background:#fff;color:#161616;font:18px/1.55 Typed,"Courier New",monospace;padding:26px 24px 30px;margin:0 0 26px;white-space:pre-line;border-radius:3px;box-shadow:0 0 0 1px #0000001a,0 10px 24px -14px #000a}
+/* a list keeps its lines */
+.verse.list div{white-space:pre-wrap;padding-left:3ch;text-indent:-3ch;margin-bottom:.35em}
 /* sound: one light for each voice */
 .sound .lights{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;height:clamp(130px,26vw,210px)}
 .sound .lane{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;gap:8px}
@@ -49,6 +55,9 @@ h1{font-size:clamp(34px,7vw,60px);line-height:1;font-weight:800;margin:14px 0 22
 #tag{position:relative;margin:34px 0 20px;filter:drop-shadow(0 12px 14px #0000003d)}
 #tag .string{position:absolute;width:90px;left:6px;top:-32px;z-index:1;pointer-events:none}
 #tag .body{position:relative;background:#fff;color:#141414;padding:22px 22px 18px 58px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 calc(100% - 34px),0 34px);background:radial-gradient(circle at 28px 38px,var(--bg) 0 8px,#c9c9c4 8.5px 13px,#fff 13.500px)}
+/* the queue answers on a ticket torn off the roll, not on a tag */
+[data-mode=q] #tag .string{display:none}
+[data-mode=q] #tag .body{padding:26px 24px 20px;clip-path:none;background:#fffdf4;border-top:0;--n:radial-gradient(circle at 9px 0,#0000 5.5px,#000 6px) 0 0/18px 51% repeat-x,radial-gradient(circle at 9px 100%,#0000 5.5px,#000 6px) 0 100%/18px 51% repeat-x;-webkit-mask:var(--n);mask:var(--n)}
 #ask{display:block;font-size:24px;line-height:1.15;font-weight:800;margin-bottom:12px}
 .line{display:flex;gap:10px}
 #answer{flex:1;height:48px;border:0;border-bottom:2px solid #141414;background:none;border-radius:0;font:20px Typed,"Courier New",monospace;padding:0 2px;outline-offset:0}
@@ -73,11 +82,14 @@ textarea{width:100%;border:0;border-radius:3px;background:var(--soft);padding:14
 /* shelf */
 #shelf{padding-top:20px;padding-bottom:60px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.4vw,16px);border-top:5px solid var(--soft);padding:0 0 34px;max-width:860px;margin:auto}
-.week button,.week span{height:auto;min-height:0;aspect-ratio:5/8;padding:0;position:relative;transform-origin:50% 0}
-.week button{background:var(--bg);color:var(--ink);clip-path:polygon(28% 0,72% 0,100% 20%,100% 100%,0 100%,0 20%);display:grid;place-items:end center;font-weight:800;font-size:clamp(17px,4.4vw,34px);line-height:1;padding-bottom:16%}
-.week button::before{content:"";position:absolute;top:9%;left:50%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--room);transform:translateX(-50%)}
-.week button.got::after{content:"";position:absolute;left:12%;right:12%;top:42%;height:0;border-top:clamp(4px,1vw,8px) solid #e5303c;transform:rotate(-24deg)}
-.week button.got::after{box-shadow:0 0 0 1px #fff6}
+.week button{display:block;width:100%;min-height:0;padding:0;position:relative;background:var(--bg);color:var(--ink)}
+.label{aspect-ratio:5/8;clip-path:polygon(28% 0,72% 0,100% 20%,100% 100%,0 100%,0 20%);font-weight:800;font-size:clamp(17px,4.4vw,34px);line-height:1}
+.week .label{display:grid;place-items:end center;padding-bottom:16%}
+.label::before{content:"";position:absolute;top:9%;left:50%;width:18%;aspect-ratio:1;border-radius:50%;background:#c9ced1;transform:translateX(-50%)}
+.week .stub{height:44px;margin-top:8px;--n:radial-gradient(circle at 5px 0,#0000 3px,#000 3.5px) 0 0/10px 51% repeat-x,radial-gradient(circle at 5px 100%,#0000 3px,#000 3.5px) 0 100%/10px 51% repeat-x;-webkit-mask:var(--n);mask:var(--n)}
+.stub::before{content:"";position:absolute;left:26%;right:26%;top:50%;border-top:3px dotted currentColor;opacity:.55}
+.got::after{content:"";position:absolute;left:12%;right:12%;top:42%;height:0;border-top:clamp(4px,1vw,8px) solid #e5303c;transform:rotate(-24deg);box-shadow:0 0 0 1px #fff6}
+.stub.got::before{display:none}.stub.got::after{top:44%;transform:rotate(-12deg)}
 #streak{text-align:center;font-size:17px;margin:4px 0 0}
 [data-room]{--bg:#c9ced1;--ink:#121212;--soft:#5d666c;--room:#c9ced1}
 /* zoom */
@@ -86,10 +98,10 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100vw;heig
 #zoomIn img{display:block;width:max(100%,1100px);margin:auto}
 #zoomOut{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:99px;padding:0 24px;font-weight:800}
 /* phone order: object, verse, tools, tag */
-@media(max-width:899px){#counter{display:flex;flex-direction:column}aside{display:contents}#pieces{order:1}#words{order:2}#tools{order:3}#tag{order:4}#after{order:5}#giveup{order:6;align-self:flex-start}#notesBox{order:7}}
+@media(max-width:899px){#counter{display:flex;flex-direction:column}aside{display:contents}#modes,h1{order:0}#pieces{order:1}#words{order:2}#tools{order:3}#tag{order:4}#after{order:5}#giveup{order:6;align-self:flex-start}#notesBox{order:7}}
 @media(min-width:900px){
  #counter{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:56px;align-items:start}
- h1{grid-column:1/-1;margin:22px 0 30px}
- #pieces,#tools{grid-column:1}aside{grid-column:2;grid-row:2/span 2;position:sticky;top:20px}#counter{grid-template-rows:auto auto 1fr}
+ #modes,h1{grid-column:1/-1}h1{margin:16px 0 30px}
+ #pieces,#tools{grid-column:1}aside{grid-column:2;grid-row:3/span 2;position:sticky;top:20px}#counter{grid-template-rows:auto auto auto 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

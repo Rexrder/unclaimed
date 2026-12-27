@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Unclaimed</title>
-<meta name="claude:search" content="Unclaimed is a daily riddle game set in a lost property office. Each day one object is handed in, and the player works out its secret from pictures, sounds and verses, searching the web freely, then types the answer on its tag. The whole screen takes a judo belt colour from white on Monday to black on Sunday to show how hard it is. Every riddle comes in English and in Latin American Spanish. Puzzle hunt, mystery, brain teaser.">
+<meta name="claude:search" content="Unclaimed is a daily riddle game set in a lost property office. Each day one object is handed in, and the player works out its secret from pictures, sounds and verses, searching the web freely, then types the answer on its tag. The whole screen takes a judo belt colour from white on Monday to black on Sunday to show how hard it is. Every riddle comes in English and in Latin American Spanish. A second riddle each day, the Queue, needs no searching: everything is in the question. Puzzle hunt, mystery, logic, wordplay, brain teaser.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101012">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 </head>
 <body>
 <header>
@@ -14,6 +14,7 @@
  <nav><button id="langBtn" lang="es">Español</button><button id="shelfBtn" aria-expanded="false">Shelf</button></nav>
 </header>
 <main id="counter" aria-live="off">
+ <div id="modes" hidden><button id="mObject">Object</button><button id="mQueue">Queue</button></div>
  <h1 id="thing"></h1>
  <section id="pieces"></section>
  <section id="tools"></section>
@@ -36,6 +37,6 @@
 </main>
 <main id="shelf" hidden></main>
 <dialog id="zoom"><div id="zoomIn"></div><button id="zoomOut">Close</button></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=1.1.0"></script>
 </body>
 </html>
